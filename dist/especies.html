@@ -1,0 +1,178 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="style.css" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="img/logo.png">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <title>Cosentino Bros. — Species</title>
+</head>
+<body>
+  <div id="body">
+    <!-- Navbar -->
+    <nav id="navbar" class="justify-between 2xl:text-xl items-center fixed bg-black bg-opacity-80 w-full ease-linear duration-500 z-40 px-16 p-2 hidden lg:flex text-shadow shadow-gray-500">
+      <a href="/"><img id="navlogo" src="img/logo.png" class="h-[100px] rounded-md hover:transform hover:scale-110 transition duration-500" data-i18n-attr="alt:img.alt.logo" alt="logo"></a>     
+      <ul class="main-font text-xl md:flex gap-3 2xl:gap-6 md:visible hidden p-1 text-white">
+        <li class="hover:text-gray-300"><a href="/#quienessomos" data-i18n="nav.about">ABOUT US</a></li>
+        <li class="hover:text-gray-300"><a href="/#productos" data-i18n="nav.products">PRODUCTS</a></li>
+        <li class="hover:text-gray-300"><a href="/#servicios" data-i18n="nav.services">SERVICES</a></li>
+        <li class="hover:text-gray-300"><a href="/#contacto" data-i18n="nav.contact">CONTACT</a></li>
+      </ul>
+
+      <!-- Lang toggle -->
+      <div class="flex items-center gap-2 text-white">
+        <button data-lang-button="en" class="text-sm uppercase cursor-pointer" onclick="I18N.setLang('en')">EN</button>
+        <span class="opacity-50">|</span>
+        <button data-lang-button="es" class="text-sm uppercase opacity-50 cursor-pointer" onclick="I18N.setLang('es')">ES</button>
+      </div>
+    </nav>
+
+    <!-- WhatsApp -->
+    <a href="#" target="_blank" id="whatsapp-icon" class="fixed bottom-5 right-5 p-2 md:p-3 md:bottom-11 md:right-11 h-11 w-11 md:h-16 md:w-16 cursor-pointer bg-green-500 text-white text-base md:text-lg rounded-full flex items-center shadow-gray-500 shadow-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 z-40 hover:transform hover:scale-125 transition duration-500" aria-label="WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.16 5.335 5.495 0 12.05 0c3.18 0 6.166 1.24 8.412 3.488a11.89 11.89 0 013.48 8.414c-.002 6.557-5.338 11.892-11.893 11.892-1.99 0-3.951-.5-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+    </a>
+
+    <!-- Mobile Navbar -->
+    <nav id="navbar-mobile" class="w-full bg-main-color fixed h-auto z-40 py-1 flex flex-col items-center justify-between lg:hidden ease-linear duration-300">
+      <div class="flex w-full items-center justify-center relative text-center">
+        <svg id="mobile-nav-button" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="absolute top-0.5 left-3 w-6 h-6 lg:hidden cursor-pointer text-white">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+        <a href="#header" class="flex-1">
+          <h4 class="text-center main-font text-xl text-white" data-i18n="brand.name">COSENTINO BROS.</h4>
+        </a>   
+      </div>
+    </nav>
+
+    <div id="drawer-nav" class="bg-main-color text-white w-full h-full fixed -z-50 opacity-0">
+      <!-- Close Drawer Icon -->     
+      <svg id="close-drawer" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="text-white w-8 h-8 absolute top-2 left-3 cursor-pointer">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>         
+      <div class="flex flex-col items-center justify-around h-full">
+        <div class="flex flex-col items-center gap-3 justify-center">
+          <a href="#header"><img id="navlogo" src="img/logo.png" class="h-[75px] rounded-md hover:transform hover:scale-110 transition duration-500 drawer-item" data-i18n-attr="alt:img.alt.logo" alt="logo"></a>
+        </div>     
+        <ul class="main-font text-2xl flex flex-col gap-5 2xl:gap-5 p-1 text-white justify-center items-center uppercase">
+          <li class="hover:text-gray-300"><a href="#quienessomos" class="drawer-item" data-i18n="nav.about">ABOUT US</a></li>
+          <li class="hover:text-gray-300"><a href="#productos" class="drawer-item" data-i18n="nav.products">PRODUCTS</a></li>
+          <li class="hover:text-gray-300"><a href="#servicios" class="drawer-item" data-i18n="nav.services">SERVICES</a></li>
+          <li class="hover:text-gray-300"><a href="#contacto" class="drawer-item" data-i18n="nav.contact">CONTACT</a></li>
+        </ul>
+        
+        <!-- Lang toggle -->
+        <div class="flex items-center gap-2 text-white">
+          <button data-lang-button="en" class="text-sm uppercase cursor-pointer" onclick="I18N.setLang('en')">EN</button>
+          <span class="opacity-50">|</span>
+          <button data-lang-button="es" class="text-sm uppercase opacity-50 cursor-pointer" onclick="I18N.setLang('es')">ES</button>
+        </div>
+
+        <h4 class="text-center main-font text-xl text-white" data-i18n="brand.name">COSENTINO BROS.</h4>
+      </div>
+    </div>
+
+    <!-- Contenido -->
+    <div class="flex flex-col items-center justify-center h-full bg-cover bg-center bg-[#F5EFE6] gap-20 py-12">
+      <h1 class="main-font text-4xl text-black mt-32" data-i18n="species.title">SPECIES</h1>
+
+      <div class="flex flex-col items-center justify-center w-4/5 lg:w-2/4">
+        <ul class="text-lg secondary-font flex flex-col justify-center items-start gap-2">
+          <li data-i18n="species.intro1"><span class="third-color font-bold">Species Commercialization & Export.</span> We specialize in the trade and export of deer species with high genetic quality, selected under strict sanitary and handling standards. We provide animals adapted for multiple purposes, from breeding and restocking projects to hunting estates and conservation centers.</li>
+          <li data-i18n="species.intro2">Our operation complies with all national and international regulations, guaranteeing traceability, animal welfare and efficient logistics processes that ensure safe arrival to destination.</li>
+        </ul>
+      </div>
+
+      <!-- Ciervo Colorado -->
+      <div class="flex flex-col items-center justify-center gap-6 w-4/5 lg:w-2/4 text-center">
+        <h3 class="main-font text-xl text-black" data-i18n="species.red.title">RED DEER (CERVUS ELAPHUS)</h3>
+        <div class="flex flex-wrap justify-center gap-6">
+          <div class="relative w-56 h-56 xl:w-72 xl:h-72 rounded-full group shadow-black shadow-lg overflow-hidden cursor-pointer">
+            <img src="img/especies.png" class="absolute top-0 left-0 w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-110" data-i18n-attr="alt:species.img_red_alt" alt="Deer background">
+            <div class="absolute top-0 left-0 w-full h-full bg-black opacity-20"></div>
+            <div class="relative h-full flex items-center justify-center">
+              <h3 class="text-white text-xl font-bold text-center uppercase">Red Deer</h3>
+            </div>
+          </div>
+        </div>
+        <p class="text-lg secondary-font mt-4 text-justify" data-i18n="species.red.p1">
+          The red deer is one of the most <span class="third-color font-bold">emblematic</span> and valued species, due to its imposing size and hunting and breeding qualities. We market specimens with excellent body conformation and <span class="third-color font-bold">proven genetics</span>, ideal for hunting estates, reproduction and genetic improvement.
+        </p>
+        <p class="text-lg secondary-font text-justify" data-i18n="species.red.p2">
+          Our red deer come from lines selected for their <span class="third-color font-bold">adaptability</span>, temperament and antler development, ensuring high-performance animals that easily integrate into different environments.
+        </p>
+      </div>
+
+      <!-- Ciervo Dama -->
+      <div class="flex flex-col items-center justify-center gap-6 w-4/5 lg:w-2/4 text-center">
+        <h3 class="main-font text-xl text-black uppercase" data-i18n="species.fallow.title">Fallow Deer (Dama dama)</h3>
+        <div class="flex flex-wrap justify-center gap-6">
+          <div class="relative w-56 h-56 xl:w-72 xl:h-72 rounded-full group shadow-black shadow-lg overflow-hidden cursor-pointer">
+            <img src="img/dama.png" class="absolute top-0 left-0 w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-110" data-i18n-attr="alt:species.img_fallow_alt" alt="Deer background">
+            <div class="absolute top-0 left-0 w-full h-full bg-black opacity-20"></div>
+            <div class="relative h-full flex items-center justify-center">
+              <h3 class="text-white text-xl font-bold text-center uppercase">Fallow</h3>
+            </div>
+          </div>
+        </div>
+        <p class="text-lg secondary-font mt-4 text-justify" data-i18n="species.fallow.p1">
+          The fallow deer stands out for its mid-size, docile temperament and attractive palmate antlers, making it highly valued for <span class="third-color font-bold">breeding projects</span>, ornamentation and hunting estates.
+        </p>
+        <p class="text-lg secondary-font text-justify" data-i18n="species.fallow.p2">
+          We offer animals raised under specialized management, with excellent sanitary condition and <span class="third-color font-bold">stable genetics</span>. It is an ideal species for mixed facilities and extensive or semi-intensive systems.
+        </p>
+      </div>
+
+      <!-- Ciervo Axis -->
+      <div class="flex flex-col items-center justify-center gap-6 w-4/5 lg:w-2/4 text-center">
+        <h3 class="main-font text-xl text-black uppercase" data-i18n="species.axis.title">Axis Deer (Axis axis)</h3>
+        <div class="flex flex-wrap justify-center gap-6">
+          <div class="relative w-56 h-56 xl:w-72 xl:h-72 rounded-full group shadow-black shadow-lg overflow-hidden cursor-pointer">
+            <img src="img/axis.png" class="absolute top-0 left-0 w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-110" data-i18n-attr="alt:species.img_axis_alt" alt="Deer background">
+            <div class="absolute top-0 left-0 w-full h-full bg-black opacity-20"></div>
+            <div class="relative h-full flex items-center justify-center">
+              <h3 class="text-white text-xl font-bold text-center uppercase">Axis</h3>
+            </div>
+          </div>
+        </div>
+        <p class="text-lg secondary-font mt-4 text-justify" data-i18n="species.axis.p1">
+          Known for its <span class="third-color font-bold">spotted coat</span> and high reproduction rate, the axis deer is versatile and sought after for its hunting value and adaptability to different climates.
+        </p>
+        <p class="text-lg secondary-font text-justify" data-i18n="species.axis.p2">
+          We provide specimens with excellent reproductive and sanitary traits, suitable for restocking, production and game tourism projects. Its gregarious behavior and <span class="third-color font-bold">hardiness</span> make it ideal for sustainable, low-maintenance developments.
+        </p>
+      </div>
+
+      <a href="/">
+        <button class="bg-black text-white p-4 rounded cursor-pointer secondary-font border-white/20 border-1 flex flex-col justify-center items-center mt-10" data-i18n="home.back">
+          Back to<br>Main Page
+        </button>
+      </a>
+    </div>
+
+    <footer class="bg-black flex flex-col md:flex-row md:items-start justify-around p-8 text-white gap-7 md:gap-0">
+      <div class="flex flex-col items-center text-lg">
+        <p data-i18n="footer.phone">+54 11 2233 445566</p>
+        <p data-i18n="footer.handle">@samplehandle</p>
+      </div>
+      <div class="flex flex-col items-center md:justify-center">
+        <p class="text-center main-font text-xl md:text-2xl" data-i18n="brand.name">COSENTINO BROS.</p>
+      </div>
+      <div class="flex flex-col items-center text-lg">
+        <p data-i18n="footer.address.line1">Sample Street 1234</p>
+        <p data-i18n="footer.address.line2">City, Buenos Aires</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Libs -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.js"></script>
+
+  <!-- I18N (mismo directorio) -->
+  <script src="./i18n.js"></script>
+
+  <!-- Tu script -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="style.css" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="img/logo.png">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide/dist/css/glide.core.min.css">
+  <title>Cosentino Bros. — Hunting Trophies Export</title>
+</head>
+<body>
+  <div id="body">
+    <!-- Navbar -->
+    <nav id="navbar" class="justify-between 2xl:text-xl items-center fixed bg-black bg-opacity-80 w-full ease-linear duration-500 z-40 px-16 p-2 hidden lg:flex text-shadow shadow-gray-500">
+      <a href="/"><img id="navlogo" src="img/logo.png" class="h-[100px] rounded-md hover:transform hover:scale-110 transition duration-500" data-i18n-attr="alt:img.alt.logo" alt="logo"></a>     
+      <ul class="main-font text-xl md:flex gap-3 2xl:gap-6 md:visible hidden p-1 text-white">
+        <li class="hover:text-gray-300"><a href="/#quienessomos" data-i18n="nav.about">ABOUT US</a></li>
+        <li class="hover:text-gray-300"><a href="/#productos" data-i18n="nav.products">PRODUCTS</a></li>
+        <li class="hover:text-gray-300"><a href="/#servicios" data-i18n="nav.services">SERVICES</a></li>
+        <li class="hover:text-gray-300"><a href="/#contacto" data-i18n="nav.contact">CONTACT</a></li>
+      </ul>
+
+      <!-- Lang toggle -->
+      <div class="flex items-center gap-2 text-white">
+        <button data-lang-button="en" class="text-sm uppercase cursor-pointer" onclick="I18N.setLang('en')">EN</button>
+        <span class="opacity-50">|</span>
+        <button data-lang-button="es" class="text-sm uppercase opacity-50 cursor-pointer" onclick="I18N.setLang('es')">ES</button>
+      </div>
+    </nav>
+
+    <!-- WhatsApp -->
+    <a href="#" target="_blank" id="whatsapp-icon" class="fixed bottom-5 right-5 p-2 md:p-3 md:bottom-11 md:right-11 h-11 w-11 md:h-16 md:w-16 cursor-pointer bg-green-500 text-white text-base md:text-lg rounded-full flex items-center shadow-gray-500 shadow-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 z-40 hover:transform hover:scale-125 transition duration-500" aria-label="WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654z"/></svg>
+    </a>
+
+    <!-- Mobile Navbar -->
+    <nav id="navbar-mobile" class="w-full bg-main-color fixed h-auto z-40 py-1 flex flex-col items-center justify-between lg:hidden ease-linear duration-300">
+      <div class="flex w-full items-center justify-center relative text-center">
+        <svg id="mobile-nav-button" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="absolute top-0.5 left-3 w-6 h-6 lg:hidden cursor-pointer text-white">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+        <a href="#header" class="flex-1">
+          <h4 class="text-center main-font text-xl text-white" data-i18n="brand.name">COSENTINO BROS.</h4>
+        </a>   
+      </div>
+    </nav>
+
+    <div id="drawer-nav" class="bg-main-color text-white w-full h-full fixed -z-50 opacity-0">
+      <!-- Close Drawer Icon -->     
+      <svg id="close-drawer" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="text-white w-8 h-8 absolute top-2 left-3 cursor-pointer">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>         
+      <div class="flex flex-col items-center justify-around h-full">
+        <div class="flex flex-col items-center gap-3 justify-center">
+          <a href="#header"><img id="navlogo" src="img/logo.png" class="h-[75px] rounded-md hover:transform hover:scale-110 transition duration-500 drawer-item" data-i18n-attr="alt:img.alt.logo" alt="logo"></a>
+        </div>     
+        <ul class="main-font text-2xl flex flex-col gap-5 2xl:gap-5 p-1 text-white justify-center items-center uppercase">
+          <li class="hover:text-gray-300"><a href="#quienessomos" class="drawer-item" data-i18n="nav.about">ABOUT US</a></li>
+          <li class="hover:text-gray-300"><a href="#productos" class="drawer-item" data-i18n="nav.products">PRODUCTS</a></li>
+          <li class="hover:text-gray-300"><a href="#servicios" class="drawer-item" data-i18n="nav.services">SERVICES</a></li>
+          <li class="hover:text-gray-300"><a href="#contacto" class="drawer-item" data-i18n="nav.contact">CONTACT</a></li>
+        </ul>
+        
+        <!-- Lang toggle -->
+        <div class="flex items-center gap-2 text-white">
+          <button data-lang-button="en" class="text-sm uppercase cursor-pointer" onclick="I18N.setLang('en')">EN</button>
+          <span class="opacity-50">|</span>
+          <button data-lang-button="es" class="text-sm uppercase opacity-50 cursor-pointer" onclick="I18N.setLang('es')">ES</button>
+        </div>
+
+        <h4 class="text-center main-font text-xl text-white" data-i18n="brand.name">COSENTINO BROS.</h4>
+      </div>
+    </div>
+
+    <!-- Contenido -->
+    <div class="flex flex-col items-center justify-center h-full bg-cover bg-center bg-[#F5EFE6] gap-20 py-12">
+      <h1 class="main-font text-4xl text-black mt-32" data-i18n="trophies.title">HUNTING TROPHIES EXPORT</h1>
+
+      <div class="w-full lg:w-3/4">
+        <div class="glide relative overflow-hidden">
+          <div class="glide__track" data-glide-el="track">
+            <ul class="glide__slides">
+              <li class="glide__slide">
+                <img src="img/trofeos/1.jpeg" class="w-[500px] h-[500px]" data-i18n-attr="alt:trophies.img1_alt" alt="Hunting trophies">
+              </li>
+              <li class="glide__slide">
+                <img src="img/trofeos/2.jpeg" class="w-[500px] h-[500px]" data-i18n-attr="alt:trophies.img2_alt" alt="Taxidermy and conservation">
+              </li>
+              <li class="glide__slide">
+                <img src="img/trofeos/3.jpeg" class="w-[500px] h-[500px]" data-i18n-attr="alt:trophies.img3_alt" alt="Deer trophy export">
+              </li>
+            </ul>
+          </div>
+
+          <div class="glide__arrows" data-glide-el="controls">
+            <button class="glide__arrow glide__arrow--left absolute left-0 top-1/2 text-white hover:transform hover:scale-125 transition duration-500 cursor-pointer" data-glide-dir="<">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12 ml-2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+              </svg>
+            </button>
+            <button class="glide__arrow glide__arrow--right absolute right-0 top-1/2 text-white hover:transform hover:scale-125 transition duration-500 cursor-pointer" data-glide-dir=">">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12 mr-2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center justify-center gap-5 w-4/5 lg:w-2/4 text-justify">
+        <ul class="text-lg secondary-font flex flex-col gap-2">
+          <li data-i18n="trophies.b1">We provide a complete and reliable <span class="third-color font-bold">hunting trophies export</span> service, meeting all legal, sanitary and logistics requirements at national and international levels.</li>
+          <li data-i18n="trophies.b2">We specialize in handling trophies of <span class="third-color font-bold">Red, Fallow and Axis deer</span>, ensuring every piece arrives in optimal condition with the proper documentation.</li>
+        </ul>
+
+        <h3><span class="font-bold text-xl main-font uppercase" data-i18n="trophies.includes.title">Our service includes:</span></h3>
+
+        <ul class="text-lg secondary-font flex flex-col gap-2">
+          <li data-i18n="trophies.i1"><span class="third-color font-bold">Trophy preparation, cleaning and preservation:</span> according to the destination country’s standards.</li>
+          <li data-i18n="trophies.i2"><span class="third-color font-bold">Official sanitary certification,</span> issued by competent authorities.</li>
+          <li data-i18n="trophies.i3"><span class="third-color font-bold">CITES permits management</span> (when applicable) and all necessary customs documentation.</li>
+          <li data-i18n="trophies.i4"><span class="third-color font-bold">Professional packaging</span> for international transport, ensuring trophy integrity.</li>
+          <li data-i18n="trophies.i5"><span class="third-color font-bold">Logistics and coordination</span> with cargo agents specialized in wildlife and derived products.</li>
+          <li data-i18n="trophies.experience">We have extensive experience exporting trophies to <span class="third-color font-bold">North America, Europe and other destinations</span>, working alongside brokers, hunting outfitters, taxidermists and international hunters seeking a safe, legal and seamless process.</li>
+        </ul>
+
+        <br>
+        <ul class="text-lg secondary-font flex items-center justify-center gap-10">
+          <a href="img/trofeos/documentacion_requerida.pdf" target="_blank">
+            <li class="text-green-600 font-bold hover:text-green-900 flex flex-col gap-2 items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text-icon lucide-file-text"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+              <p data-i18n="trophies.doc_required">Required Documentation</p>
+            </li>
+          </a>
+          <a href="img/trofeos/presentacion_servicio.pdf" target="_blank">
+            <li class="text-green-600 font-bold hover:text-green-900 flex flex-col gap-2 items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-presentation-icon lucide-presentation"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>
+              <p data-i18n="trophies.service_presentation">Service Presentation</p>
+            </li>
+          </a>
+        </ul>
+      </div>
+
+      <a href="/">
+        <button class="bg-black text-white p-4 rounded cursor-pointer secondary-font border-white/20 border-1 flex flex-col justify-center items-center" data-i18n="home.back">
+          Back to<br>Main Page
+        </button>
+      </a>
+    </div>
+
+    <footer class="bg-black flex flex-col md:flex-row md:items-start justify-around p-8 text-white gap-7 md:gap-0">
+      <div class="flex flex-col items-center text-lg">
+        <p data-i18n="footer.phone">+54 11 2233 445566</p>
+        <p data-i18n="footer.handle">@samplehandle</p>
+      </div>
+      <div class="flex flex-col items-center md:justify-center">
+        <p class="text-center main-font text-xl md:text-2xl" data-i18n="brand.name">COSENTINO BROS.</p>
+      </div>
+      <div class="flex flex-col items-center text-lg">
+        <p data-i18n="footer.address.line1">Sample Street 1234</p>
+        <p data-i18n="footer.address.line2">City, Buenos Aires</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Libs -->
+  <script src="https://cdn.jsdelivr.net/npm/@glidejs/glide"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.js"></script>
+
+  <!-- I18N (mismo directorio) -->
+  <script src="./i18n.js"></script>
+
+  <!-- Tu script -->
+  <script src="script.js"></script>
+</body>
+</html>

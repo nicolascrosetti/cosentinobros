@@ -118,3 +118,45 @@ drawerItems.forEach((item) => {
   })
 });
 //#endregion
+
+//#region background images
+const backgroundImageSecondary = document.getElementById('background-image-secondary');
+const imagesSecondary = ['img/bg/bg-02.jpeg', 'img/bg/bg-03.png', 'img/bg/bg-01.png'];
+let indexSecondary = 0;
+
+const backgroundImage = document.getElementById('background-image');
+const images = ['img/bg/bg-01.png', 'img/bg/bg-02.jpeg', 'img/bg/bg-03.png'];
+let index = 0;
+
+setInterval(() => {
+  index = (index + 1) % images.length;
+  backgroundImage.style.opacity = '0';
+  setTimeout(() => {
+    backgroundImage.src = images[index];
+    backgroundImage.style.opacity = '1';
+
+    setTimeout(() => {
+      indexSecondary = (indexSecondary + 1) % imagesSecondary.length;
+      backgroundImageSecondary.src = imagesSecondary[indexSecondary];
+    }, 1000)
+  }, 1000);
+}, 6000);
+//#endregion
+
+const productsModal = document.getElementById('products-modal');
+const closeModal = document.getElementById('close-products-modal');
+const openProductsModal = document.getElementById('open-products-modal');
+
+openProductsModal.addEventListener('click', () => {
+    window.setTimeout(() => {
+    productsModal.classList.remove('opacity-0');
+    productsModal.classList.add('opacity-100');
+  }, 1);
+});
+
+closeModal.addEventListener('click', () => {
+  window.setTimeout(() => {
+    productsModal.classList.remove('opacity-100');
+    productsModal.classList.add('opacity-0');
+  }, 1);
+});
