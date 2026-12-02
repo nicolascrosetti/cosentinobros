@@ -17,19 +17,89 @@ window.onload = function() {
     });
   }
 
-  new Glide('.glide', {
-        type: 'carousel',
-        perView: 3,
-        focusAt: 'center',
-        gap: 10,
-        autoplay: 2000,
-        breakpoints: {
-          768: {
-            perView: 1
-          }
-        }
-}).mount();
+  initGlide();
 }
+
+//#region carousel (Glide + video)
+function initGlide() {
+  const glideEl = document.querySelector('.glide');
+  if (!glideEl || typeof Glide === 'undefined') return;
+
+  const DEFAULT_AUTOPLAY = 2000;
+  const originalSlides = () => glideEl.querySelectorAll('.glide__slide:not(.glide__slide--clone)');
+  const videos = Array.from(glideEl.querySelectorAll('.glide__slide video'));
+
+  const glide = new Glide(glideEl, {
+    type: 'carousel',
+    perView: 3,
+    focusAt: 'center',
+    gap: 10,
+    autoplay: DEFAULT_AUTOPLAY,
+    hoverpause: false,
+    breakpoints: {
+      768: {
+        perView: 1
+      }
+    }
+  });
+
+  // Reproduce el video solo cuando su slide está activo; pausa el resto (incluidos clones)
+  const syncVideos = () => {
+    const active = originalSlides()[glide.index];
+    glideEl.querySelectorAll('.glide__slide video').forEach((v) => {
+      if (active && active.contains(v)) {
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
+  };
+
+  glide.on(['mount.after', 'run'], syncVideos);
+
+  // Cuando termina el video, pasar al siguiente slide
+  videos.forEach((v) => {
+    v.addEventListener('ended', () => {
+      const active = originalSlides()[glide.index];
+      if (active && active.contains(v)) glide.go('>');
+    });
+  });
+
+  // El slide con video dura lo que dura el video (+ margen; 'ended' avanza antes)
+  const setVideoDurations = () => {
+    videos.forEach((v) => {
+      const slide = v.closest('.glide__slide');
+      if (slide && isFinite(v.duration) && v.duration > 0) {
+        slide.setAttribute('data-glide-autoplay', Math.ceil(v.duration * 1000) + 1500);
+      }
+    });
+  };
+
+  // Esperar la metadata de los videos para conocer su duración antes de montar
+  let mounted = false;
+  const mount = () => {
+    if (mounted) return;
+    mounted = true;
+    setVideoDurations();
+    glide.mount();
+  };
+
+  const pending = videos.filter((v) => v.readyState < 1);
+  videos.forEach((v) => v.addEventListener('loadedmetadata', setVideoDurations));
+  if (pending.length === 0) {
+    mount();
+  } else {
+    let remaining = pending.length;
+    pending.forEach((v) => {
+      const done = () => { if (--remaining === 0) mount(); };
+      v.addEventListener('loadedmetadata', done, { once: true });
+      v.addEventListener('error', done, { once: true });
+    });
+    setTimeout(mount, 4000); // fallback
+  }
+}
+//#endregion
 
 //#region navbar
 const navbar = document.getElementById('navbar');

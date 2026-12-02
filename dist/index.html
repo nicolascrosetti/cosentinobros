@@ -103,13 +103,6 @@
           <li class="hover:text-gray-300"><a href="#contacto" class="drawer-item" data-i18n="nav.contact">CONTACT</a></li>
         </ul>
 
-        <!-- Lang toggle -->
-        <div class="flex items-center gap-2 text-white">
-          <button data-lang-button="en" class="text-sm uppercase cursor-pointer" onclick="I18N.setLang('en')">EN</button>
-          <span class="opacity-50">|</span>
-          <button data-lang-button="es" class="text-sm uppercase opacity-50 cursor-pointer" onclick="I18N.setLang('es')">ES</button>
-        </div>
-
         <h4 class="text-center main-font text-xl text-white" data-i18n="brand.name">COSENTINO BROS.</h4>
       </div>
     </div>
@@ -125,7 +118,13 @@
         <div class="px-4 py-8 max-w-6xl flex flex-col gap-5 justify-center items-center">
           <img src="img/logobg.png" class="h-1/2 png-shadow" data-i18n-attr="alt:brand.name" alt="COSENTINO BROS.">
         </div>
-        <div class="absolute bottom-0 w-full h-1/2 flex flex-col justify-center items-center">
+        <div class="absolute bottom-0 w-full h-1/2 flex flex-col justify-center items-center gap-6">
+          <!-- Lang toggle (solo mobile) -->
+          <div class="flex lg:hidden items-center gap-3 text-white">
+            <button data-lang-button="en" class="text-lg uppercase cursor-pointer" onclick="I18N.setLang('en')">EN</button>
+            <span class="opacity-50">|</span>
+            <button data-lang-button="es" class="text-lg uppercase opacity-50 cursor-pointer" onclick="I18N.setLang('es')">ES</button>
+          </div>
           <a href="#quienessomos" class="hover:transform hover:scale-125 transition duration-500" aria-label="Scroll">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-20 h-20 text-slate-100 cursor-pointer" data-aos="fade-down" data-aos-duration="2000">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l3 3m0 0l3-3m-3 3v-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
