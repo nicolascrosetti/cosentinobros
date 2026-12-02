@@ -118,7 +118,7 @@
         <div class="px-4 py-8 max-w-6xl flex flex-col gap-5 justify-center items-center">
           <img src="img/logobg.png" class="h-1/2 png-shadow" data-i18n-attr="alt:brand.name" alt="COSENTINO BROS.">
         </div>
-        <div class="absolute bottom-0 w-full h-1/2 flex flex-col justify-center items-center gap-6">
+        <div class="absolute bottom-0 w-full h-1/2 z-20 flex flex-col justify-center items-center gap-6">
           <!-- Lang toggle (solo mobile) -->
           <div class="flex lg:hidden items-center gap-3 text-white">
             <button data-lang-button="en" class="text-lg uppercase cursor-pointer" onclick="I18N.setLang('en')">EN</button>
@@ -131,6 +131,12 @@
             </svg> 
           </a>
         </div>
+
+        <!-- Horizonte divisorio hacia About Us -->
+        <picture class="absolute -bottom-px left-0 w-full z-10 pointer-events-none select-none">
+          <source srcset="img/horizonte-ciervos.webp" type="image/webp">
+          <img src="img/horizonte-ciervos.png" alt="" aria-hidden="true" width="2330" height="146" class="w-full h-8 sm:h-auto object-cover object-bottom block">
+        </picture>
       </section>
     </header>
 
